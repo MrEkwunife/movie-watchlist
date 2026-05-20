@@ -50,6 +50,15 @@ input {
   font-family: inherit;
 }
 
+ul,
+li {
+  list-style: none;
+}
+
+img {
+  width: 100%;
+}
+
 .sr-only {
   position: absolute !important;
   width: 1px !important;
@@ -60,6 +69,11 @@ input {
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
 }
 
 /* ====================================
@@ -122,14 +136,14 @@ form button {
 
 form input {
   flex: 1;
-  padding: 0.9rem 1.3rem;
+  padding: 0.9rem 1.6rem;
   background-color: var(--input-bg);
   border-top-left-radius: 6px;
   border-bottom-left-radius: 6px;
 }
 
 form input:focus {
-  border: 1px solid #222;
+  border: 1px solid #555;
 }
 
 form button {
@@ -142,9 +156,154 @@ form button {
   border-bottom-right-radius: 6px;
 }
 
+/* ====================================
+    MAIN
+ ======================================*/
+
+main {
+  padding: 6rem 4rem;
+  position: relative;
+}
+
+/* ====================================
+    COMPONENTS
+ ======================================*/
+
+ul {
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.movie-li {
+  gap: 2rem;
+}
+
+.movie-li:not(:last-child) {
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 2.8rem;
+}
+
+.movie-li div:first-child {
+  flex-basis: 100px;
+}
+
+.movie-content {
+  flex: 1;
+}
+
+h2 {
+  font-size: 1.8rem;
+  gap: 1rem;
+  color: var(--heading-2);
+  font-weight: 400;
+  margin-bottom: 1.2rem;
+}
+
+h2 span {
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--text);
+}
+
+.movie-content div {
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  color: var(--summary-text-watchlist-btn);
+  font-weight: 400;
+}
+
+.movie-meta {
+  gap: 1.9rem;
+}
+
+.movie-meta button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: inherit;
+  gap: 0.4rem;
+  font-size: inherit;
+}
+
+.movie-meta button i {
+  flex: 1;
+  font-size: 1.6srem;
+}
+
+p {
+  font-size: 1.4rem;
+  font-weight: 400;
+  text-align: justify;
+  line-height: 20px;
+}
+
+.start-exploring,
+.failed-search,
+.loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  text-align: center;
+  color: var(--movie-icon);
+}
+
+.start-exploring p,
+.failed-search p {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+.loading div {
+  width: 10rem;
+  height: 10rem;
+  border: 1rem solid var(--text);
+  border-top: 1em solid var(--search-txt);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 @media (min-width: 551px) {
   #app {
     min-height: 90vh;
-    margin: 6rem auto;
+    margin: 4rem auto;
   }
+}
+
+/* Watchlist Styles */
+.empty-watchlist {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-watchlist p {
+  font-size: 18px;
+  color: var(--text);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#add-movies-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--summary-text-watchlist-btn);
+}
+
+#add-movies-btn i {
+  font-size: 32px;
+  color: var(--text);
 }

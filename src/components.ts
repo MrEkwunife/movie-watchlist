@@ -19,11 +19,15 @@ const movie: MovieType = {
   imdbRating: 9.2,
 };
 
-function Movie(movieData = movie) {
+function Movie(movieData = movie, isInWatchlist = false) {
+  const buttonContent = isInWatchlist
+    ? '<i class="fa-solid fa-circle-minus"></i><span>Remove</span>'
+    : '<i class="fa-solid fa-circle-plus"></i><span>Watchlist</span>';
+
   return `
         <li class="movie-li flex">
             <div>
-                <img src=${movieData.Poster} />
+                <img src="${movieData.Poster}" />
             </div>
             <div class="movie-content">
                 <h2 class="flex movie-title">
@@ -33,9 +37,8 @@ function Movie(movieData = movie) {
                 <div class="movie-meta flex">
                     <span>${movieData.Runtime}</span>
                     <span>${movieData.Genre}</span>
-                    <button class="flex">
-                        <i class="fa-solid fa-circle-plus"></i>
-                        <span>Watchlist</span>
+                    <button class="flex" data-imdb-id="${movieData.imdbID}">
+                        ${buttonContent}
                     </button>
                 </div>
                 <p>${movieData.Plot}</p>
@@ -63,5 +66,13 @@ function FailedSearch() {
     `;
 }
 
-export { Movie, Start, FailedSearch };
+function Loading() {
+  return `
+        <div class="loading">
+            <div></div>
+        </div>
+    `;
+}
+
+export { Movie, Start, FailedSearch, Loading };
 export type { MovieType };
