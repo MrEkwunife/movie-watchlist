@@ -136,8 +136,13 @@ header div button:active {
 form {
   display: flex;
   width: 100%;
-  transform: translateY(260%);
+  position: absolute;
+  bottom: -5.5rem;
+  left: 0;
+  right: 0;
+  padding: 0 2rem;
   justify-content: space-between;
+  z-index: 10;
 }
 
 form input,
@@ -176,6 +181,10 @@ form button {
   form button {
     width: 12rem;
     font-size: 1.4rem;
+  }
+
+  form {
+    padding: 0 4rem;
   }
 }
 
