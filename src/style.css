@@ -40,8 +40,11 @@ body {
 
 #app {
   background-color: var(--bg);
+  width: 100%;
   max-width: 550px;
   min-height: 100vh;
+  margin: 0 auto;
+  overflow-x: hidden;
 }
 
 button,
@@ -87,7 +90,7 @@ header {
     url("./assets/header-bg.png");
   background-size: cover;
   background-position: 75% 21.5%;
-  padding: 8rem 4rem;
+  padding: 4rem 2rem;
   color: #ffffff;
 }
 
@@ -98,8 +101,18 @@ header div {
 }
 
 header h1 {
-  font-size: 4.3rem;
+  font-size: 2.4rem;
   font-weight: 800;
+}
+
+@media (min-width: 551px) {
+  header {
+    padding: 8rem 4rem;
+  }
+
+  header h1 {
+    font-size: 4.3rem;
+  }
 }
 
 header div button {
@@ -151,9 +164,19 @@ form button {
   background-color: var(--search-bg);
   border-left: none;
   cursor: pointer;
-  width: 12rem;
+  width: auto;
+  min-width: 8rem;
+  flex-shrink: 0;
   border-top-right-radius: 6px;
   border-bottom-right-radius: 6px;
+  font-size: 1.2rem;
+}
+
+@media (min-width: 551px) {
+  form button {
+    width: 12rem;
+    font-size: 1.4rem;
+  }
 }
 
 /* ====================================
@@ -161,8 +184,14 @@ form button {
  ======================================*/
 
 main {
-  padding: 6rem 4rem;
+  padding: 3rem 2rem;
   position: relative;
+}
+
+@media (min-width: 551px) {
+  main {
+    padding: 6rem 4rem;
+  }
 }
 
 /* ====================================
@@ -184,7 +213,14 @@ ul {
 }
 
 .movie-li div:first-child {
-  flex-basis: 100px;
+  flex-basis: 80px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 551px) {
+  .movie-li div:first-child {
+    flex-basis: 100px;
+  }
 }
 
 .movie-content {
@@ -280,13 +316,13 @@ p {
 /* Watchlist Styles */
 .empty-watchlist {
   text-align: center;
-  padding: 40px 20px;
+  padding: 2rem 1.2rem;
 }
 
 .empty-watchlist p {
-  font-size: 18px;
+  font-size: 1.6rem;
   color: var(--text);
-  margin-bottom: 20px;
+  margin-bottom: 2rem;
   text-align: center;
 }
 
@@ -297,13 +333,15 @@ p {
   padding: 0;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 18px;
+  gap: 1rem;
+  font-size: 1.6rem;
   font-weight: bold;
   color: var(--summary-text-watchlist-btn);
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 #add-movies-btn i {
-  font-size: 32px;
+  font-size: 2.4rem;
   color: var(--text);
 }
