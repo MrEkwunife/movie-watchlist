@@ -193,13 +193,13 @@ form button {
  ======================================*/
 
 main {
-  padding: 3rem 2rem;
+  padding: 7rem 2rem 3rem 2rem;
   position: relative;
 }
 
 @media (min-width: 551px) {
   main {
-    padding: 6rem 4rem;
+    padding: 9rem 4rem 3rem 4rem;
   }
 }
 
